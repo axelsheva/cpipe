@@ -1,15 +1,15 @@
 # cpipe
 
-CLI утилита для pipeline-обработки текста через Claude Code с использованием Fabric-паттернов.
+CLI utility for pipeline text processing through Claude Code using Fabric patterns.
 
-## Особенности
+## Features
 
-- Применяет [Fabric-паттерны](https://github.com/danielmiessler/fabric) к тексту
-- Поддерживает цепочки паттернов (pipeline)
-- Работает через `claude` CLI — не требует отдельного API ключа
+- Applies [Fabric patterns](https://github.com/danielmiessler/fabric) to text
+- Supports pattern chaining (pipeline)
+- Works through `claude` CLI — no separate API key required
 - Unix-friendly: stdin/stdout, pipes
 
-## Установка
+## Installation
 
 ```bash
 cd cpipe
@@ -18,146 +18,146 @@ npm run build
 npm link
 ```
 
-## Использование
+## Usage
 
-### Один паттерн
+### Single pattern
 
 ```bash
-# Через pipe
+# Via pipe
 cat article.txt | cpipe summarize
 
-# Через stdin
+# Via stdin
 cpipe summarize < article.txt
 
-# Через флаг -i
+# Via -i flag
 cpipe summarize -i article.txt
 ```
 
-### Pipeline (цепочка паттернов)
+### Pipeline (pattern chaining)
 
 ```bash
-# Два паттерна в одном процессе
+# Two patterns in one process
 cat transcript.txt | cpipe -p analyze_meeting_extract,analyze_meeting_normalize
 
-# Три паттерна
+# Three patterns
 cpipe -p summarize,extract_ideas,improve_writing < draft.txt
 ```
 
 ### Unix pipes
 
 ```bash
-# Каждый паттерн в отдельном процессе
+# Each pattern in a separate process
 cat text.txt | cpipe summarize | cpipe extract_wisdom
 
-# Комбинирование с другими утилитами
+# Combining with other utilities
 curl -s https://example.com/article | cpipe summarize | tee summary.txt
 ```
 
-### Выбор модели
+### Model selection
 
 ```bash
-# По умолчанию — sonnet
+# Default — sonnet
 cpipe summarize < text.txt
 
-# Быстрее — haiku
+# Faster — haiku
 cpipe summarize -m haiku < text.txt
 
-# Мощнее — opus
+# More powerful — opus
 cpipe summarize -m opus < text.txt
 ```
 
-### Сохранение в файл
+### Save to file
 
 ```bash
-# Через stdout
+# Via stdout
 cpipe summarize < input.txt > output.txt
 
-# Через флаг -o
+# Via -o flag
 cpipe summarize -i input.txt -o output.txt
 ```
 
-## Утилиты
+## Utilities
 
 ```bash
-# Список всех паттернов
+# List all patterns
 cpipe -l
 cpipe --list
 
-# Показать содержимое паттерна
+# Show pattern content
 cpipe -s summarize
 cpipe --show extract_wisdom
 
-# Dry run — показать план без выполнения
+# Dry run — show plan without execution
 cpipe --dry-run -p summarize,extract_ideas < text.txt
 ```
 
-## Флаги
+## Flags
 
-| Флаг | Описание |
-|------|----------|
-| `-p, --pipeline <p1,p2,...>` | Цепочка паттернов через запятую |
-| `-m, --model <model>` | Модель: `sonnet` (default), `opus`, `haiku` |
-| `-i, --input <file>` | Входной файл (вместо stdin) |
-| `-o, --output <file>` | Выходной файл (вместо stdout) |
-| `-l, --list` | Список доступных паттернов |
-| `-s, --show <pattern>` | Показать содержимое паттерна |
-| `-v, --verbose` | Подробный вывод |
-| `--dry-run` | Показать план без выполнения |
-| `-h, --help` | Справка |
-| `-V, --version` | Версия |
+| Flag | Description |
+|------|-------------|
+| `-p, --pipeline <p1,p2,...>` | Comma-separated pattern chain |
+| `-m, --model <model>` | Model: `sonnet` (default), `opus`, `haiku` |
+| `-i, --input <file>` | Input file (instead of stdin) |
+| `-o, --output <file>` | Output file (instead of stdout) |
+| `-l, --list` | List available patterns |
+| `-s, --show <pattern>` | Show pattern content |
+| `-v, --verbose` | Verbose output |
+| `--dry-run` | Show plan without execution |
+| `-h, --help` | Help |
+| `-V, --version` | Version |
 
-## Переменные окружения
+## Environment Variables
 
-| Переменная | Описание | По умолчанию |
-|------------|----------|--------------|
-| `FABRIC_PATTERNS_DIR` | Путь к паттернам | `~/.config/fabric/patterns` |
-| `CPIPE_MODEL` | Модель по умолчанию | `sonnet` |
-| `CPIPE_CLAUDE_BIN` | Путь к claude CLI | `claude` |
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `FABRIC_PATTERNS_DIR` | Path to patterns | `~/.config/fabric/patterns` |
+| `CPIPE_MODEL` | Default model | `sonnet` |
+| `CPIPE_CLAUDE_BIN` | Path to claude CLI | `claude` |
 
-## Примеры
+## Examples
 
-### Анализ митинга
+### Meeting analysis
 
 ```bash
-# Быстрый анализ
+# Quick analysis
 cpipe analyze_meeting_quick < meeting.txt
 
-# Двухпроходный анализ (для сложных митингов)
+# Two-pass analysis (for complex meetings)
 cpipe -p analyze_meeting_extract,analyze_meeting_normalize < meeting.txt
 
-# С JSON для импорта в Jira/Linear
+# With JSON for Jira/Linear import
 cpipe analyze_meeting_tasks < meeting.txt
 ```
 
-### Работа с текстом
+### Working with text
 
 ```bash
-# Саммари статьи
+# Article summary
 curl -s https://example.com/article.html | cpipe summarize
 
-# Извлечь идеи и улучшить текст
+# Extract ideas and improve text
 cpipe -p extract_ideas,improve_writing < draft.txt
 
-# Анализ утверждений
+# Claims analysis
 cpipe analyze_claims < news_article.txt
 ```
 
-### Работа с кодом
+### Working with code
 
 ```bash
-# Объяснить код
+# Explain code
 cpipe explain_code < script.py
 
 # Code review
 cpipe review_code < pull_request.diff
 ```
 
-## Требования
+## Requirements
 
 - Node.js >= 18
-- [Claude Code CLI](https://claude.ai/claude-code) установлен и авторизован
-- Fabric-паттерны в `~/.config/fabric/patterns/`
+- [Claude Code CLI](https://claude.ai/claude-code) installed and authorized
+- Fabric patterns in `~/.config/fabric/patterns/`
 
-## Лицензия
+## License
 
 MIT
