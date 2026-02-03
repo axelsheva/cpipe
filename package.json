@@ -1,0 +1,38 @@
+{
+  "name": "cpipe",
+  "version": "1.0.0",
+  "description": "CLI utility for pipeline processing through Claude Code with Fabric patterns",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "cpipe": "./bin/cpipe"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "keywords": [
+    "claude",
+    "fabric",
+    "patterns",
+    "cli",
+    "pipeline"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "ora": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
